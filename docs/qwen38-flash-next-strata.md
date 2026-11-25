@@ -253,7 +253,12 @@ Each with the evidence that decided it; the archived runbook has the measurement
   under 10K new tokens wait over 20 s for the first token (queueing behind another request not counted) and no K/V
   growth moves experts. It records the verdict below and in
   `benchmarks/qwen38_flash_next/2026-11-25/stall-check.json`.
-  - Result: not yet run.
+  - Result, 2026-11-25: still open. Of the last 500 requests (11-25 12:43 to 19:00 NZDT, 462 with under 10K new
+    tokens), 6 waited 21.5 to 73.8 s for the first token. Each waited as long as the request before it ran, so all 6
+    were queued (the metrics `time` is when the engine started a request, so the written queue test counts them as
+    6 unqueued, 1.2%); no request waited on anything else. But all 1,704 "K/V grown" lines since the 11-23 12:13
+    start report moved experts: 1 to 127 per step, at most 0.38 GiB, against 529 and 1.57 GiB before
+    ([stall-check.json](../benchmarks/qwen38_flash_next/2026-11-25/stall-check.json)).
 - **[Niko1221/Strata#6695](https://github.com/Niko1221/Strata/issues/6695)**, the GGUF header reader (posted
   2026-11-23). Nothing here depends on it (`"drafting": "mtp"`). Exit: closed upstream, or no longer relevant when
   the drafter is next chosen.
