@@ -33,7 +33,7 @@ initial 131072 test left only 640 MiB free.
 
 The host is Windows with NVIDIA drivers, CUDA, CMake, and MSVC already
 installed. The authoritative GPU identities and tool versions are in
-[host-inventory.md](host-inventory.md).
+[host-inventory.md](../host-inventory.md).
 
 The model files are large and are not tracked by Git. Download the Qwen set
 with:
@@ -182,7 +182,7 @@ and DeepSeek FreeToken launchers and their dedicated helpers were removed
 on 2026-10-03. Their recorded results remain under `benchmarks/`, `artifacts/`
 and the historical deployment notes. Windows Persona and Gemma 26B weights
 are pending deletion after automatic approval review blocked the operation.
-See the [cleanup record](history.md#2026-10-03--deployment-cleanup).
+See the [cleanup record](../history.md#2026-10-03--deployment-cleanup).
 
 Gemma Fable-5 Distill, QAT Instruct and HauhauCS remain available. The shared
 `models/mtp-gemma-4-31B-it-Q8_0.gguf` sidecar is retained for Fable-5 Distill.
@@ -249,12 +249,12 @@ build.
 ## Qwen3.8-Flash-Next deployment
 
 Flash-Next is isolated from the maintained Qwen3.8-27B DFlash2 launchers. It
-runs natively on Windows through the [Strata path](qwen38-flash-next-strata.md)
+runs natively on Windows through the [Strata path](../qwen38-flash-next-strata.md)
 on the RTX 5090. The WSL FreeToken path was retired on 2026-10-10; its
 [deployment record](qwen38-flash-next-uncensored.md) is historical.
 Keep the existing Qwen3.8-27B launchers and their DFlash2 defaults unchanged.
 
 The vision launcher and the DSH catalog procedure are documented in
-the [Qwen3.8 Flash-Next DSH vision runbook](dsh-qwen38-flash-next-vision.md).
+the [Qwen3.8 Flash-Next DSH vision runbook](../dsh-qwen38-flash-next-vision.md).
 Strata uses port `1919`. DSH must explicitly declare image input, reasoning
 efforts, and `supportsDeveloperRole: false`.

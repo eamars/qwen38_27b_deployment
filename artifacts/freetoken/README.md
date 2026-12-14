@@ -34,7 +34,7 @@ The September 18 restoration preserved all three local modifications in stash
 `90eb1ce816cbbd7221d2809771e4443984dedc44` and applied it cleanly to v0.1.3.
 `qwen38-local-compat-v013.patch` backs up those three modifications relative to that release.
 The real-model speed/cache comparison is recorded in
-[the comparison report](../../docs/freetoken-v013-comparison-2026-09-18.md).
+[the comparison report](../../docs/archive/freetoken-v013-comparison-2026-09-18.md).
 
 `qwen38-uncensored-compat-f7dbab7.patch` preserves the two local modifications
 relative to the previous upstream commit
@@ -97,6 +97,6 @@ snapshot marker across prefill continuations. It contains the five-line
 production fix and regression tests, and is already committed in the active
 fork. Keep it as recovery evidence; apply it only to an older base missing
 the fix. No launcher or
-cache-capacity setting was changed. See the [fix report](../../docs/freetoken-checkpoint-handoff-fix-2026-09-18.md)
+cache-capacity setting was changed. See the [fix report](../../docs/archive/freetoken-checkpoint-handoff-fix-2026-09-18.md)
 for live reuse measurements, test results, and the longer-output reasoning
 variation observed during validation.

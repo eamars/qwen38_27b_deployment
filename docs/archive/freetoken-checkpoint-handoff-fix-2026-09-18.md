@@ -104,7 +104,7 @@ under `benchmarks/raw/checkpoint-handoff-fix-2026-09-18/`. In particular,
 `validation.json` contains the ordinary control.
 
 The independently applicable
-[checkpoint-handoff-v013.patch](../artifacts/freetoken/checkpoint-handoff-v013.patch)
+[checkpoint-handoff-v013.patch](../../artifacts/freetoken/checkpoint-handoff-v013.patch)
 contains only this fix and its tests. Preserve it alongside
 `qwen38-local-compat-v013.patch`, which retains the pre-existing loader and CLI
 changes. No commit or upstream submission was made.

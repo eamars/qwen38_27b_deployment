@@ -42,9 +42,9 @@ raw logs remain preserved; script references below are historical.
 
 结果与复现证据：
 
-- [整理结果 JSON](../benchmarks/qwen38_flash_next/2026-09-30/pr447-128k-cold-resident.json)
+- [整理结果 JSON](../../benchmarks/qwen38_flash_next/2026-09-30/pr447-128k-cold-resident.json)
 - 原始请求、SSE 时间戳、前后 stats/health：`benchmarks/raw/qwen38_flash_next/pr447-speed-2026-09-30/resident-131072-011337/`
-- 纳入 Git 的复现证据：[实际启动参数及环境](../artifacts/freetoken/pr447-2026-09-30/launch.json)、[版本信息](../artifacts/freetoken/pr447-2026-09-30/runtime-metadata.json)、[继承的显存兼容补丁](../artifacts/freetoken/pr447-2026-09-30/inherited-memory-compat.patch)。原件在上述 raw 根目录。
+- 纳入 Git 的复现证据：[实际启动参数及环境](../../artifacts/freetoken/pr447-2026-09-30/launch.json)、[版本信息](../../artifacts/freetoken/pr447-2026-09-30/runtime-metadata.json)、[继承的显存兼容补丁](../../artifacts/freetoken/pr447-2026-09-30/inherited-memory-compat.patch)。原件在上述 raw 根目录。
 - raw 请求、流与服务日志留在本机，按仓库规则不纳入 Git。整理 JSON 是最终结果，不能用 raw 根目录中早期失败尝试的 `result.json` 替代。
 - 两个脚本保留本机实验路径。最后的平均门槛及驻留控制修改仅做语法检查，没有重新启动模型或重跑推理；本轮实际执行经过上文所述的控制器交接。驻留脚本再次使用同一 prompt 可能命中前缀缓存，是否 cold 必须核对实际 `cached_tokens`。
 
@@ -124,7 +124,7 @@ raw logs remain preserved; script references below are historical.
 | FreeToken 变更 | [PR #447](https://github.com/FlashML-org/FreeToken/pull/447)，TP2+EP2 |
 | GPU | RTX 5090 + RTX 4090 |
 | 本地链路条件 | PCIe 5.0 x8 + PCIe 4.0 x8 |
-| 部署依据 | [当前 uncensored vision 启动脚本](../scripts/start-qwen38-flash-next-uncensored-freetoken-vision.ps1) |
+| 部署依据 | [当前 uncensored vision 启动脚本](../../scripts/start-qwen38-flash-next-uncensored-freetoken-vision.ps1) |
 | 模型 | 当前部署的 `Qwen3.8-Flash-Next-Uncensored-NVFP4` |
 | 服务功能 | 保留当前 vision 功能；本次请求使用文本 prompt |
 | 上下文容量 | 262,144 tokens |

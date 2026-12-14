@@ -4,7 +4,7 @@ Retired (2026-10-10): Strata replaced this path. The launchers, WSL wrapper and
 helpers named below were removed from `scripts/`, and the WSL checkpoint,
 environments and runtime checkouts were scheduled for deletion. This note is
 historical evidence. The current path is the
-[Strata runbook](qwen38-flash-next-strata.md).
+[Strata runbook](../qwen38-flash-next-strata.md).
 
 Current status (2026-10-03): the uncensored checkpoint, launchers and shared
 runtime remain available. The official checkpoint and launchers were removed;
@@ -46,7 +46,7 @@ sends no image input. Both checkpoints are independent. No GGUF weights or
 checkpoint conversion are needed.
 
 When this model is exposed through DSH, follow the
-[DSH vision runbook](dsh-qwen38-flash-next-vision.md). In addition to
+[DSH vision runbook](../dsh-qwen38-flash-next-vision.md). In addition to
 `text,image` input and the 262,144-token context, the catalog entry must list
 the three reasoning efforts and explicitly disable the developer role because
 the FreeToken endpoint rejects `developer` messages.
@@ -116,7 +116,7 @@ runtime checkout so the fork's PR contains only the scheduler fix. They:
 
 These adaptations are still required by this checkpoint in v0.1.3. They were
 preserved during the 2026-09-17 upgrade; a portable backup and their rationale
-are retained in [artifacts/freetoken](../artifacts/freetoken/README.md).
+are retained in [artifacts/freetoken](../../artifacts/freetoken/README.md).
 The upgrade itself runs only source, package/version, and dependency checks.
 No model loading or benchmarks were authorized or performed for this upgrade.
 The loading and inference evidence below applies to the earlier runtime.
@@ -213,7 +213,7 @@ The shared runtime has a small local CLI patch exposing its existing
 `linear_state_cache_ratio` setting. The launcher supplies
 `--linear-state-cache-ratio 20` and `--moe-cache-size 4200`. The default ratio
 for other launchers stays 2. Preserve the patch in
-[artifacts/freetoken](../artifacts/freetoken/README.md) when replacing the
+[artifacts/freetoken](../../artifacts/freetoken/README.md) when replacing the
 runtime. Changing `MaxRunningRequests` also changes the pool size; the measured
 configuration here is specifically one running request.
 

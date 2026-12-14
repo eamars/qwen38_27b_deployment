@@ -1,26 +1,8 @@
 # DSH: Qwen3.8 Flash-Next vision integration
 
-Note (2026-10-10): FreeToken is retired and its launchers were removed. Strata
-now serves port `1919` and accepts the existing
-`qwen38-next-uncensored-freetoken-vision` model ID, so DSH entries keep
-working. The FreeToken launcher steps below are historical; use the
-[Strata runbook](qwen38-flash-next-strata.md) to start the server.
-
-This is the canonical runbook for adding or switching a vision-capable
-Qwen3.8 Flash-Next model in DeepSeek Harness (DSH). It records both sides of
-the integration:
-
-1. The FreeToken server must start the vision tower and advertise the correct
-   served model ID.
-2. DSH must carry the model capabilities that FreeToken cannot expose through
-   automatic OpenAI-compatible discovery.
-
-The runtime details and checkpoint preparation are in the
-[uncensored deployment note](qwen38-flash-next-uncensored.md). The official
-checkpoint and launchers were removed on 2026-10-03; their
-[deployment note](qwen38-flash-next-freetoken.md) and the verified-state
-record below are historical evidence. This cleanup did not edit the remote
-DSH catalog.
+How DeepSeek Harness (DSH) is set up to use the Strata server on port `1919` with pictures and thinking efforts. The
+server side is in the [Strata runbook](qwen38-flash-next-strata.md); this page covers the DSH catalog, which DSH
+cannot fill in by discovery.
 
 ## Current topology
 
@@ -28,27 +10,20 @@ DSH catalog.
 |---|---|
 | DSH host | `192.168.2.10` |
 | DSH public RPC | `https://192.168.2.10/api/<channel>/<endpoint>` |
-| FreeToken host | `192.168.2.13` |
-| FreeToken API | `http://192.168.2.13:1919/v1` |
+| Strata host | `192.168.2.13` |
+| Strata API | `http://192.168.2.13:1919/v1` |
 | DSH provider | `local-qwen38-flash` |
 | provider API | `openai-completions` |
 | provider settings namespace | `llm-pi-ai` |
-| deployment port | `1919` |
 | context | `262144` |
 
-The public DSH RPC is used for catalog changes. SSH is not required. The
-retained FreeToken checkpoint uses port `1919`, which is also used by Strata.
-Run one backend at a time.
+The public DSH RPC is used for catalog changes; SSH is not required.
 
-## Required model entries
+## The model entry
 
-Keep the vision ID distinct from the text-only ID:
-
-| Checkpoint | Launcher | Served model ID |
-|---|---|---|
-| Uncensored NVFP4 | `start-qwen38-flash-next-uncensored-freetoken-vision.ps1` | `qwen38-next-uncensored-freetoken-vision` |
-
-Each DSH model entry must contain the following effective values:
+Strata serves `qwen38-next-uncensored-strata-vision`. The DSH entry still carries the ID from the FreeToken days,
+`qwen38-next-uncensored-freetoken-vision`; Strata does not check the requested model name, so the entry kept working
+when Strata replaced FreeToken on 2026-10-10. The entry's effective values:
 
 ```json
 {
@@ -69,63 +44,25 @@ Each DSH model entry must contain the following effective values:
 }
 ```
 
-The model-specific
-`reasoningEfforts` map is what makes the DSH thinking-effort selector render.
-The explicit `supportsDeveloperRole: false` is required because these
-FreeToken endpoints reject an OpenAI `developer` message with:
+The `reasoningEfforts` map is what makes the DSH thinking-effort selector render. `supportsDeveloperRole: false` was
+required by FreeToken, which answered an OpenAI `developer` message with HTTP 400. Strata reads a `developer` message
+as a system message (`serve/frontend.py`), so the flag is no longer needed there; it is harmless and left in place. A
+missing flag is not the same as an explicit `false` for DSH's request adaptation.
 
-```text
-400: could not encode request: Unexpected message role.
-```
+## Why the catalog is edited by hand
 
-The same compatibility flag is required for the Gemma4 entries served by the
-third-party local providers. A missing flag is not equivalent to an explicit
-false value for DSH request adaptation.
-
-## Why the catalog must be edited manually
-
-The FreeToken `/v1/models` response supplies the model ID, context length, and
-reasoning efforts, but does not supply DSH's `input` modality or compatibility
-metadata. DSH automatic discovery therefore returns only the basic model
-identity and context. It cannot infer that the vision tower is enabled, and it
-cannot infer that the backend does not accept the `developer` role.
-
-Consequences of omitting a field:
+DSH's automatic discovery, as checked against FreeToken on 2026-09-14, took only the model ID and context from
+`/v1/models`: a discovered entry had no picture control and no effort selector. Strata's `/v1/models` also lists
+`input_modalities`; whether DSH reads that has not been checked, so the entry stays written by hand.
 
 | Missing catalog field | Observable symptom |
 |---|---|
 | `input: ["text", "image"]` | Image attachment/control is unavailable for the model |
 | `reasoningEfforts` | Thinking-effort selector is missing |
-| `compat.supportsDeveloperRole: false` | DSH can send `developer` messages and FreeToken returns HTTP 400 |
 | `contextWindow: 262144` | DSH uses an incorrect context limit |
 
-Keep the provider-level `defaultInput: ["text"]` unchanged if text-only models
-also use the provider. Vision support is declared per model in the `input`
-field.
-
-## Runtime actions
-
-The shared FreeToken runtime must include the upstream Qwen3.8 vision support
-and the local uncensored checkpoint compatibility patches. The maintained
-vision launchers already perform the required runtime change:
-
-- text-only launchers pass `--text-model-only`;
-- vision launchers omit `--text-model-only` and pass
-  `--mm-encoder-weights host`;
-- both retain `--reasoning-parser qwen3` and
-  `--tool-call-parser qwen3_coder`;
-- both use the same runtime, GPU, port, context settings, and process-group
-  lifecycle.
-
-Start exactly one model on port `1919` at a time:
-
-```powershell
-.\scripts\start-qwen38-flash-next-uncensored-freetoken-vision.ps1 -Profile Native256K
-.\scripts\start-qwen38-flash-next-uncensored-freetoken-vision.ps1 -Stop
-```
-
-Use the matching `-Stop` launcher before switching between FreeToken and
-Strata on port `1919`.
+Keep the provider-level `defaultInput: ["text"]` unchanged if text-only models also use the provider. Vision support
+is declared per model in the `input` field.
 
 ## DSH public-RPC procedure
 
@@ -150,7 +87,6 @@ Select the namespace `llm-pi-ai`, then inspect:
 
 ```text
 value.providers.local-qwen38-flash.models
-value.providers.local-gemma4-4090-only.models
 revision
 ```
 
@@ -165,8 +101,7 @@ corresponding text entry so its runtime compatibility settings are preserved:
 
 - clone `qwen38-next-uncensored-freetoken` for the uncensored vision entry.
 
-Then apply the vision values from the model-entry example above. Do not copy a
-Gemma entry without adding the explicit `supportsDeveloperRole: false` flag.
+Then apply the vision values from the model-entry example above.
 
 ### 3. Write the catalog atomically
 
@@ -199,8 +134,6 @@ Content-Type: application/json
 The model list is an array. Use a complete read-modify-write of the provider's
 `models` array and the `expectedRevision` fence. Do not rely on an array-index
 path such as `models/3/input`; DSH rejects that form for this settings schema.
-If both a Qwen and a Gemma provider are being repaired in one operation, use a
-second `set` operation for the second provider's complete model array.
 
 ### 4. Verify the catalog projection
 
@@ -237,21 +170,15 @@ Run these checks in order after a catalog change.
 - [ ] `contextWindow` is `262144` for the uncensored vision ID.
 - [ ] `reasoningEfforts` contains `low`, `medium`, and `xhigh`.
 - [ ] `compat.supportsDeveloperRole` is explicitly `false`.
-- [ ] The text-only IDs remain text-only and retain their own IDs.
 - [ ] The settings revision advanced exactly once for the intended mutation.
 
 ### Live backend
 
-With one vision launcher running:
-
 ```powershell
-curl.exe http://192.168.2.13:1919/health
 curl.exe http://192.168.2.13:1919/v1/models
 ```
 
-Confirm that `/health` and `/v1/models` report the same served model ID as the
-launcher. Confirm `context_length: 262144` and the runtime's supported
-reasoning efforts.
+It lists `qwen38-next-uncensored-strata-vision` with `"n_ctx": 262144` and `input_modalities` text and image.
 
 ### Text and image requests
 
@@ -261,28 +188,14 @@ one text block and one `image_url` data URL or uploaded image. A successful
 HTTP response proves that the runtime accepts the image payload; it does not
 replace the DSH catalog checks.
 
-Do not use a direct backend request containing a `developer` role as a success
-test. The backend is expected to reject that role. The DSH compatibility flag
-must cause DSH to adapt the request before it reaches FreeToken.
 
 ### Harness selection
 
-- [ ] Select `qwen38-next-uncensored-freetoken-vision` only while the uncensored
-  launcher is serving port `1919`.
-- [ ] Confirm the request's `model` field matches `/v1/models`.
 - [ ] Refresh the DSH model selector after catalog changes if the browser holds
   a stale projection.
 
-## Historical verified state
+## Last verified state
 
-As of 2026-09-14, both Qwen vision entries are present in DSH and have been
-verified through the public RPC:
-
-| Model | Input | Context | Reasoning | Developer role |
-|---|---|---:|---|---|
-| `qwen38-next-freetoken-vision` | text, image | 262144 | low, medium, xhigh | disabled |
-| `qwen38-next-uncensored-freetoken-vision` | text, image | 262144 | low, medium, xhigh | disabled |
-
-The DSH settings revision at the last verification was `15`. The dedicated
-Gemma4 provider entries and its `local-kazusa` Gemma4 entry also explicitly
-disable the developer role.
+As of 2026-09-14, verified through the public RPC on FreeToken (settings revision `15`): the uncensored vision entry
+had input text and image, context 262144, efforts low, medium and xhigh, and the developer role disabled. The
+official-checkpoint entry `qwen38-next-freetoken-vision` from the same check belongs to a model removed on 2026-10-03.

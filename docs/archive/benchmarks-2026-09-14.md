@@ -1,6 +1,6 @@
 # Consolidated benchmark results
 
-The raw measurements are grouped under [benchmarks](../benchmarks/):
+The raw measurements are grouped under [benchmarks](../../benchmarks):
 
 ```text
 benchmarks/
@@ -10,7 +10,7 @@ benchmarks/
 └── qwen38_flash_next/2026-09-02/   retained FreeToken 4K result
 ```
 
-See [benchmarks/README.md](../benchmarks/README.md) for the file-level index.
+See [benchmarks/README.md](../../benchmarks/README.md) for the file-level index.
 The JSON/CSV files are the source data; the tables below are the readable
 decision record.
 
@@ -48,10 +48,10 @@ is fastest.
 
 Files:
 
-- [k5 API](../benchmarks/qwen27b/2026-08-26/k5-api-sustained.json) and [k7 API](../benchmarks/qwen27b/2026-08-26/k7-api-sustained.json)
-- [k5 deep 118K](../benchmarks/qwen27b/2026-08-26/k5-deep-118k.json) and [k7 deep 118K](../benchmarks/qwen27b/2026-08-26/k7-deep-118k.json)
-- [k5 deep 1024](../benchmarks/qwen27b/2026-08-26/k5-deep-118k-1024.json) and [k7 deep 1024](../benchmarks/qwen27b/2026-08-26/k7-deep-118k-1024.json)
-- [k5 VRAM](../benchmarks/qwen27b/2026-08-26/k5-vram-long.csv) and [k7 VRAM](../benchmarks/qwen27b/2026-08-26/k7-vram-long.csv)
+- [k5 API](../../benchmarks/qwen27b/2026-08-26/k5-api-sustained.json) and [k7 API](../../benchmarks/qwen27b/2026-08-26/k7-api-sustained.json)
+- [k5 deep 118K](../../benchmarks/qwen27b/2026-08-26/k5-deep-118k.json) and [k7 deep 118K](../../benchmarks/qwen27b/2026-08-26/k7-deep-118k.json)
+- [k5 deep 1024](../../benchmarks/qwen27b/2026-08-26/k5-deep-118k-1024.json) and [k7 deep 1024](../../benchmarks/qwen27b/2026-08-26/k7-deep-118k-1024.json)
+- [k5 VRAM](../../benchmarks/qwen27b/2026-08-26/k5-vram-long.csv) and [k7 VRAM](../../benchmarks/qwen27b/2026-08-26/k7-vram-long.csv)
 
 ## Initial Qwen baseline — 2026-08-21
 
@@ -68,7 +68,7 @@ passed narrowly and should be repeated with a dedicated, documented background
 load before sign-off.
 
 The baseline source files are in
-[benchmarks/qwen27b/2026-08-21](../benchmarks/qwen27b/2026-08-21/).
+[benchmarks/qwen27b/2026-08-21](../../benchmarks/qwen27b/2026-08-21).
 
 ## Gemma 4 / MTP experiment — 2026-08-25
 
@@ -84,7 +84,7 @@ Google MTP. The best recorded MTP case was target KV `q8_0/q8_0`, draft KV
 This result demonstrates a useful short-run MTP signal, not production
 readiness. It has no long-context quality or reserve gate. The complete JSON
 and ignored per-case logs are in
-[benchmarks/gemma4/2026-08-25](../benchmarks/gemma4/2026-08-25/).
+[benchmarks/gemma4/2026-08-25](../../benchmarks/gemma4/2026-08-25).
 
 ## Gemma 4 / MTP default selection — 2026-08-26
 
@@ -105,7 +105,7 @@ N1 was 6.43% faster than the baseline comparator on the combined workload.
 The maximum successfully launched N1-context probe was `81920` with 547 MiB
 free, but it was 153.66% slower and is not the speed-priority default.
 The full record is in
-[benchmarks/gemma4/2026-08-26/combined-profile.json](../benchmarks/gemma4/2026-08-26/combined-profile.json);
+[benchmarks/gemma4/2026-08-26/combined-profile.json](../../benchmarks/gemma4/2026-08-26/combined-profile.json);
 the earlier 2026-08-25 record remains unchanged for reference.
 
 ## Qwen3.8-Flash-Next FreeToken — 2026-09-02
@@ -121,9 +121,9 @@ retained benchmark was not rerun after the runtime update.
 |---|---:|---:|---:|---:|---|
 | 4041 / 512 | 1656.48 | 50.59 | 12.53 s | 1765 MiB | pass, 3/3 |
 
-The retained evidence is the [final JSON](../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-gpu-only-winner.json),
-[prompt](../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-prompt.txt),
-and [server log](../benchmarks/qwen38_flash_next/2026-09-02/logs/freetoken-4k-gpu-only-winner.log).
+The retained evidence is the [final JSON](../../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-gpu-only-winner.json),
+[prompt](../../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-prompt.txt),
+and [server log](../../benchmarks/qwen38_flash_next/2026-09-02/logs/freetoken-4k-gpu-only-winner.log).
 Native 256K capacity remains unvalidated.
 
 ## Remaining acceptance work

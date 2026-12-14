@@ -377,7 +377,7 @@ refuses Windows. A separate low-RAM replica design is not validated here.
 
 Relevant workspace history:
 
-- [FreeToken parallel prefill reproduction, September 19](../freetoken-parallel-prefill-reproduction-2026-09-19.md):
+- [FreeToken parallel prefill reproduction, September 19](freetoken-parallel-prefill-reproduction-2026-09-19.md):
   two active requests, 4,600 expert slots, 12 GDN slots, 8K prefill chunks,
   262K shared KV capacity. An incoming cold 36,919-token prompt caused a
   **19.891-second** delivery gap in an already-decoding request; cached
@@ -385,7 +385,7 @@ Relevant workspace history:
   The scheduler prioritized prefill; two decoding sequences were one batch,
   not independently scheduled GPU engines. The deployed default subsequently
   returned to one active request.
-- [FreeToken PR #447, September 30](../freetoken-pr447-local-experiment-2026-09-29.md):
+- [FreeToken PR #447, September 30](freetoken-pr447-local-experiment-2026-09-29.md):
   TP2+EP2 on the 4090 and 5090, a different RadixArk model, 262K context,
   131,072 input and 1,023 actual output tokens. Completed-request decode was
   **31.16 tokens/s**, TTFT 66.066 seconds, effective prefill 1,983.95 tokens/s.

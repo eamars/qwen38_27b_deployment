@@ -21,8 +21,8 @@ The native Windows Strata deployment has a separate ModelOpt NVFP4 checkpoint
 under `models/qwen38-flash-next-uncensored-strata/checkpoint/`. All 220 files
 (135,253,671,102 bytes) were verified on 2026-10-03 against revision
 `f24d2b68ff2814f24455ae86717be276619b5664`. The complete source inventory and
-hashes are in [qwen38-strata-checkpoint-manifest.json](qwen38-strata-checkpoint-manifest.json);
-generated assets and launch commands are in the [Strata runbook](qwen38-flash-next-strata.md).
+hashes are in [qwen38-strata-checkpoint-manifest.json](../qwen38-strata-checkpoint-manifest.json);
+generated assets and launch commands are in the [Strata runbook](../qwen38-flash-next-strata.md).
 
 | Role | Repository | Filename | Quantization | Size bytes | Size GB | SHA-256 | Download date |
 |---|---|---|---|---:|---:|---|---|

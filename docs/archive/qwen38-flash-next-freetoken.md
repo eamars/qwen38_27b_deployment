@@ -80,7 +80,7 @@ It includes the upstream
 Qwen3.8 Flash-Next vision tower/mRoPE support and the ModelOpt input-scale
 fix, with the local Qwen3.8
 compressed-tensors compatibility changes described in the
-[FreeToken compatibility note](../runtime/freetoken-eamars/docs/models.md#known-compatibility-issue-qwen38-flash-next-tool-calls-while-thinking).
+[FreeToken compatibility note](../../runtime/freetoken-eamars/docs/models.md#known-compatibility-issue-qwen38-flash-next-tool-calls-while-thinking).
 
 The runtime preserves the uncensored checkpoint patches described in
 [the uncensored deployment notes](qwen38-flash-next-uncensored.md#runtime-reuse).
@@ -98,7 +98,7 @@ vision tower with `--mm-encoder-weights host`; the benchmark still sends
 text-only requests and no image input.
 
 When this model is exposed through DSH, use the
-[DSH vision runbook](dsh-qwen38-flash-next-vision.md). The DSH catalog entry
+[DSH vision runbook](../dsh-qwen38-flash-next-vision.md). The DSH catalog entry
 must use served ID `qwen38-next-freetoken-vision`, declare `text,image` input,
 list `low`, `medium`, and `xhigh` reasoning efforts, and explicitly set
 `supportsDeveloperRole` to `false`.
@@ -120,9 +120,9 @@ passed.
 
 Evidence:
 
-- [final benchmark JSON](../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-gpu-only-winner.json)
-- [retained prompt](../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-prompt.txt)
-- [final server log](../benchmarks/qwen38_flash_next/2026-09-02/logs/freetoken-4k-gpu-only-winner.log)
+- [final benchmark JSON](../../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-gpu-only-winner.json)
+- [retained prompt](../../benchmarks/qwen38_flash_next/2026-09-02/freetoken-4k-prompt.txt)
+- [final server log](../../benchmarks/qwen38_flash_next/2026-09-02/logs/freetoken-4k-gpu-only-winner.log)
 
 ## Retained implementation
 
@@ -158,7 +158,7 @@ reported `text`.
 | Official + visual | 18.34 s | 977.37 | 35.89 |
 | Uncensored + visual | 17.11 s | 971.87 | 39.35 |
 
-Evidence: [262K/4K matrix result](../benchmarks/raw/qwen38_flash_next/2026-09-14/freetoken-vision-262k-4k.json).
+Evidence: [262K/4K matrix result](../../benchmarks/raw/qwen38_flash_next/2026-09-14/freetoken-vision-262k-4k.json).
 
 The removed Windows GGUF weights, MTP sidecar, Qwen4Exp llama.cpp builds,
 alternative launchers, and intermediate benchmark probes are not required by

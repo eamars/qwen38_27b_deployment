@@ -37,7 +37,7 @@ changes; checkpoint payloads were not fully rehashed.
 
 Further implementation would require a newly reviewed experiment with
 changed constraints or a materially different approach. The retained
-[FreeToken deployment](../qwen38-flash-next-freetoken.md) remains the operating
+[FreeToken deployment](qwen38-flash-next-freetoken.md) remains the operating
 path; these probes do not establish production 256K validation.
 
 ## Cleanup and retained artifacts

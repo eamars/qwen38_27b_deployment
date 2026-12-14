@@ -13,7 +13,7 @@ Dates are local host dates (Pacific/Auckland; UTC+12 or UTC+13 according to dayl
   `5ecbe1ac17ec0484c5b44af0bd580cdc9c428ed4`.
 - Recorded UUID/PCI mappings for the RTX 5090 and RTX 4090.
 - Downloaded the Qwen target/fallback set and DFlash2 drafter; the current
-  hashes are regenerated in [models.md](models.md).
+  hashes are regenerated in [models.md](archive/model-manifest-2026-10-10.md).
 - The original implementation instruction and per-GPU handovers are retained
   in [archive](archive/).
 
@@ -74,7 +74,7 @@ Dates are local host dates (Pacific/Auckland; UTC+12 or UTC+13 according to dayl
   retained benchmark remains a one-request-at-a-time record.
 - Fixed FreeToken responses that emit a Qwen tool call before `</think>` in
   parser commit `593aac7`; the parser boundary and client expectations are
-  recorded in the [FreeToken compatibility note](../runtime/freetoken-a80b4d3/docs/models.md#known-compatibility-issue-qwen38-flash-next-tool-calls-while-thinking).
+  recorded in the FreeToken compatibility note (`docs/models.md` of the FreeToken checkout, removed 2026-10-10).
 - Removed the Flash-Next GGUF/MTP assets, Qwen4Exp llama.cpp runtimes,
   alternative launchers, and intermediate benchmark probes.
 
@@ -161,7 +161,7 @@ Dates are local host dates (Pacific/Auckland; UTC+12 or UTC+13 according to dayl
 - Reproduced the short-final-chunk checkpoint miss on v0.1.3. The user's
   observation of increased DSH miss frequency remains unverified by a
   matched DSH request trace. See the
-  [comparison report](freetoken-v013-comparison-2026-09-18.md).
+  [comparison report](archive/freetoken-v013-comparison-2026-09-18.md).
 
 ### 2026-09-18 - FreeToken checkpoint fix and fork runtime
 
@@ -169,7 +169,7 @@ The 2026-09-18 checkpoint handoff fix was subsequently committed and pushed
 to `eamars/FreeToken` main as `ae8b3cfaef74bb3b687dce8e761f6355171c6137`.
 The shared Qwen3.8 venv was rebuilt from `runtime/freetoken-eamars`, preserving
 the local loader/CLI overlay and launcher settings. The old checkout remains
-available for recovery. See the [fork runtime record](freetoken-fork-runtime-2026-09-18.md).
+available for recovery. See the [fork runtime record](archive/freetoken-fork-runtime-2026-09-18.md).
 
 ### 2026-09-30 - FreeToken PR #447 heterogeneous TP2+EP2 experiment
 
@@ -202,7 +202,7 @@ available for recovery. See the [fork runtime record](freetoken-fork-runtime-202
   server process group 60429 (command exit 0); did not inspect health,
   processes or VRAM afterward. Result health/residency fields remain
   historical snapshots from the completed benchmark.
-  See the [experiment record](freetoken-pr447-local-experiment-2026-09-29.md)
+  See the [experiment record](archive/freetoken-pr447-local-experiment-2026-09-29.md)
   and [curated result](../benchmarks/qwen38_flash_next/2026-09-30/pr447-128k-cold-resident.json).
 
 ## 2026-10-03 — Deployment cleanup
@@ -409,9 +409,32 @@ available for recovery. See the [fork runtime record](freetoken-fork-runtime-202
   ([strata-0215-config-1919.json](../benchmarks/qwen38_flash_next/2026-11-23/strata-0215-config-1919.json));
   the upgrade procedure now saves one with every update.
 
+## 2026-12-14 — llama.cpp retired, workspace cleanup
+
+- Release check: the fork's 0.2.15-nvfp4.8 and .9 (12-06) add Qwen4-35B-A3B and a Qwen4-only thinking fix. Flash-Next
+  gives the same tokens and first-token logits as .7, and the `serve/` changes from .7 to .9 are gated on Qwen4 apart
+  from two that do not reach this setup (Claude Code's prompt rewrite; pictures with batch slots). No upgrade.
+  Upstream reached 0.2.30; the fork is still on upstream 0.2.15.
+- [Niko1221/Strata#6695](https://github.com/Niko1221/Strata/issues/6695): v0.2.30's reader reads all four files of the
+  report and the Flash-Next file `fits`. Confirmed on the issue and closed as its author.
+- The workspace now serves only Flash-Next on Strata. The owner retired the llama.cpp deployments (Qwen3.8-27B with
+  DFlash2 on both GPUs, Gemma 4 31B, the 27B Humanlike Chat and Turbo Fable Cold Fusion fine-tunes); no run of them
+  is on record since September, and Strata holds the 5090. Deleted permanently (the Recycle Bin on C: holds 188 GB, too little),
+  256.6 GiB in all:
+  - every llama.cpp model under `models/`, the Persona and Gemma 26B files pending since
+    [10-03](#2026-10-03--deployment-cleanup), and the Persona copy under `D:\lm_models\mradermacher\`;
+  - `runtime/llama.cpp-dflash2` and the Strata release zips 0.1.37 to 0.2.0-beta (0.2.13 and 0.2.15 kept);
+  - the FreeToken-era raw logs in `benchmarks/raw/`, `llama.log` and caches.
+- Removed 17 scripts: the 7 llama.cpp launchers, their 4 staging scripts, `download-models.ps1`, `check-runtime.ps1`,
+  `profile-api.py`, `profile-deep-context.py`, `profile-vram.ps1` and `record-model-manifest.ps1`.
+- Moved 21 retired docs to [archive/](archive/README.md), among them the llama.cpp deployment guide, benchmarks and
+  model manifest, the FreeToken and DeepSeek notes, and the two posted issue drafts. `README.md`, `docs/README.md`,
+  `scripts/README.md` and the DSH page now describe the Strata deployment only. The curated llama.cpp benchmark JSON
+  stays under `benchmarks/`.
+
 ## Decisions retained
 
-Items 1–5 below describe the earlier Qwen27B/DFlash2 deployment. The PR #447
+Items 1–5 below describe the Qwen27B/DFlash2 deployment, retired on 2026-12-14. The PR #447
 experiment instead followed the user's speed-first, completed-request-average
 requirements documented above; these historical deployment rules do not
 override that experiment's scope.

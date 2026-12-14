@@ -60,8 +60,9 @@ launcher runs in the foreground; the owner starts and stops 1919 (Asuna/Xiaoman 
 
 Earlier runtimes, each upgraded in place: 0.1.37-nvfp4.2 (`69a60f5`, 10-03), 0.1.39-nvfp4.3 (`b17e5ef`, 10-06),
 0.1.40.2-nvfp4.1 (`d147ca4f`, 10-08), 0.1.41-nvfp4.4 (`ec1ea2d0`, 10-10), 0.1.44.1-nvfp4.1 (`3fa66b43`, 10-15),
-0.2.0-beta-nvfp4.3 (`57293b8e`, engine 0.1.45.3, 10-22), 0.2.13-nvfp4.1 (`b08a70078`, engine 0.1.59, 11-12). Their
-release zips stay in `runtime/` for rollback.
+0.2.0-beta-nvfp4.3 (`57293b8e`, engine 0.1.45.3, 10-22), 0.2.13-nvfp4.1 (`b08a70078`, engine 0.1.59, 11-12). The
+0.2.13 zip stays in `runtime/` for rollback; the older ones were deleted on 2026-12-14 (each is on the fork's releases
+page).
 
 ## Files
 
@@ -70,7 +71,7 @@ runtime/strata-nvfp4/                pinned release, upgraded in place (Git-igno
   engine/                            strata.exe, strata-vision.exe, CUDA DLLs, BUILD.json
   .venv-convert/  .venv-serve/       converter and server environments
   config/workspace-1919.json         written by the launcher
-runtime/strata-nvfp4-v<version>-windows-x64.zip   every pinned release, for rollback
+runtime/strata-nvfp4-v<version>-windows-x64.zip   the pinned release and the one before it, for rollback
 models/qwen38-flash-next-uncensored-strata/       (Git-ignored, 317 GiB with the checkpoint)
   checkpoint/  checkpoint-manifest.json           verified source, kept
   preparation.json                                completed preparation steps and output sizes

@@ -1,82 +1,30 @@
-# Maintained scripts
+# Scripts
 
-The scripts directory contains only maintained operational helpers. The
-canonical launch and profiling entry points are:
+Everything here serves the one deployment: Qwen3.8-Flash-Next uncensored on Strata, port `1919`, RTX 5090. The
+[Strata runbook](../docs/qwen38-flash-next-strata.md) says when each one is used.
 
 | Purpose | Script |
 |---|---|
-| Qwen RTX 5090 launch/stop | `start-qwen27b-5090.ps1` |
-| Qwen RTX 4090 launch/stop | `start-qwen27b-4090.ps1` |
-| Qwen3.8 Turbo Fable Cold Fusion LOW-MTP-IQ4_XS, RTX 4090, 128K context, vision/MTP | `start-qwen38-turbofcfusion-4090-128k-vision-mtp.ps1` |
-| Qwen3.8 Humanlike Chat IQ4_XS, RTX 4090, 128K context, vision/MTP | `start-qwen38-humanlike-chat-4090-128k-vision-mtp.ps1` |
-| Gemma 4 31B TeichAI Fable-5 Distill Q4_K_M, RTX 4090 | `start-gemma4-31b-fable-5-distill-q4_k_m-4090-70k-mtp.ps1` |
-| Gemma 4 31B Instruct QAT UD-Q4_K_XL, RTX 4090, 90K context | `start-gemma4-31b-it-qat-ud-q4_k_xl-4090-90k-mtp.ps1` |
-| Gemma 4 31B HauhauCS QAT Uncensored Balanced Q4_K_M + vision/MTP, RTX 4090, 65K context | `start-gemma4-31b-hauhaucs-balanced-q4_k_m-4090-65k-mtp.ps1` |
-| Qwen API smoke/sustained checks | `profile-api.py` |
-| Qwen tokenizer-calibrated deep context | `profile-deep-context.py` |
-| Flash-Next uncensored native Windows Strata vision/MTP launch/stop | `start-qwen38-flash-next-uncensored-strata-vision.ps1` |
-| Install the pinned Windows Strata runtime and Python environments | `setup-strata-runtime.ps1` |
-| Strata server patch: quoted or repeated `</think>` stays out of the answer (applied by the installer) | `patches/strata-think-echo.py` |
-| Replay the recorded `</think>` leak shapes through a runtime's patched parser (run after every port) | `patches/test-strata-think-echo.py` |
-| Replay the recorded slipped-tag tool calls (fork #24, fixed in 0.2.15-nvfp4.1) through a runtime's parser (run after every upgrade) | `patches/test-strata-tool-tags.py` |
-| Download and verify the ModelOpt NVFP4 checkpoint for Strata | `stage-qwen38-strata.py` |
-| Convert the verified Strata checkpoint into workspace model assets | `prepare-qwen38-strata.py` |
-| Strata real API, image, tool and retrieval/cache checks | `probe-qwen38-strata.py` |
-| Strata alternating agent/tool histories, snapshot pressure, prefix changes and memory sampling | `probe-qwen38-strata-cache.py` |
-| Asuna's installed DSH adapter, reasoning replay and waiting-parent cache probe | `probe-asuna-strata-cache.mjs` |
-| Strata cold prefill, long streaming output, request queuing and VRAM measurements | `benchmark-qwen38-strata.py` |
-| Strata MTP draft acceptance and decode speed for Chinese vs English replies | `probe-qwen38-strata-draft-lang.py` |
-| Strata live check of quoted `</think>` handling (12 requests) | `probe-qwen38-strata-think-tags.py` |
-| Strata short quality check: long-thinking loops and 12 exact answers | `probe-qwen38-strata-quality.py` |
-| Same-session A/B of production's Strata runtime against a staged candidate or other launcher switches (`--candidate-args`), both from the launcher's config; alone without either | `benchmark-qwen38-strata-ab.py` |
-| Strata C1 against C2: the same chat requests one at a time, then two at once | `probe-qwen38-strata-concurrency.py` |
-| GPU memory sampling | `profile-vram.ps1` |
-| Runtime/model/GPU preflight | `check-runtime.ps1` |
+| Start or stop the server on 1919 (`-Stop`, `-DryRun`, `-BindAddress 127.0.0.1` for local only) | `start-qwen38-flash-next-uncensored-strata-vision.ps1` |
+| Install, upgrade in place, or stage (`-Stage`) the pinned Strata runtime, apply the local patches | `setup-strata-runtime.ps1` |
+| Packages for the converters `prepare-qwen38-strata.py` runs (read by the installer) | `strata-requirements-convert.txt` |
+| Download and verify the ModelOpt NVFP4 checkpoint | `stage-qwen38-strata.py` |
+| Convert the checkpoint into the engine's model assets | `prepare-qwen38-strata.py` |
+| Server patch: a quoted `</think>` stays out of the answer (applied by the installer) | `patches/strata-think-echo.py` |
+| Replay the recorded `</think>` leak shapes through a runtime's parser (every upgrade) | `patches/test-strata-think-echo.py` |
+| Replay the recorded slipped tool-call tags (fork #24, fixed in 0.2.15-nvfp4.1) through a runtime's parser | `patches/test-strata-tool-tags.py` |
+| Upgrade benchmark and A/B: production's runtime against a staged candidate, on `127.0.0.1:1921` | `benchmark-qwen38-strata-ab.py` |
+| Cold prefill, long output, queuing and VRAM measurements (used by the A/B harness) | `benchmark-qwen38-strata.py` |
+| Real API, image, tool and retrieval checks | `probe-qwen38-strata.py` |
+| Alternating agent histories and the host RAM conversation cache | `probe-qwen38-strata-cache.py` |
+| Asuna's DSH adapter, reasoning replay and cache reuse | `probe-asuna-strata-cache.mjs` |
+| One request against two at once | `probe-qwen38-strata-concurrency.py` |
+| MTP draft acceptance and decode speed, Chinese against English | `probe-qwen38-strata-draft-lang.py` |
+| Quoted `</think>` handling on a live server (12 requests) | `probe-qwen38-strata-think-tags.py` |
+| Long-thinking loops and 12 exact answers | `probe-qwen38-strata-quality.py` |
+| ARP capture from the 10-03 LAN reachability check | `capture-strata-lan.ps1` |
+| Refresh `docs/host-inventory.md` | `collect-host-inventory.ps1` |
 
-Setup and inventory helpers are also retained because they produce reproducible
-state rather than launch an alternative runtime:
-
-- `download-models.ps1` — fetches the Qwen deployment set.
-- `stage-qwen38-turbofcfusion-assets.ps1` — fetches and verifies the pinned
-  LOW-MTP-IQ4_XS target and matching Qwen3.8 vision projector.
-- `stage-qwen38-humanlike-chat-vision-mtp.ps1` — fetches and verifies the pinned
-  Humanlike IQ4_XS target plus the matching base Qwen3.8 MTP and vision assets.
-- `stage-gemma4-assets.ps1` — stages and verifies the shared Google MTP drafter
-  used by Gemma Fable-5 Distill.
-- `stage-gemma4-hauhaucs.ps1` — stages and verifies the pinned HauhauCS
-  uncensored QAT target, MTP drafter, and vision projector.
-- `collect-host-inventory.ps1` — refreshes `docs/host-inventory.md`.
-- `record-model-manifest.ps1` — refreshes `docs/models.md`.
-
-For DSH integration, use the dedicated
-[Qwen3.8 Flash-Next vision runbook](../docs/dsh-qwen38-flash-next-vision.md).
-It documents the public-RPC catalog fields that automatic discovery cannot
-infer: `input: ["text", "image"]`, the three reasoning efforts, and the
-explicit `supportsDeveloperRole: false` compatibility setting.
-
-The Kazusa router, Persona Gemma, Gemma 26B, DeepSeek FreeToken and official
-Flash-Next launchers and dedicated helpers were removed on 2026-10-03.
-Benchmark results remain in place. Shared helpers are retained for the
-remaining models; `check-runtime.ps1 -IncludeGemma` checks Fable-5 Distill
-and its shared MTP sidecar.
-
-The unvalidated two-slot Qwen launcher remains removed. Cleanup and restoration
-history is recorded in [docs/history.md](../docs/history.md).
-
-The native Windows [Strata deployment](../docs/qwen38-flash-next-strata.md)
-uses the same RTX 5090, a ModelOpt checkpoint under `models/`, CPU vision and
-MTP. All Flash launchers share port `1919`; Strata defaults to LAN binding
-(`0.0.0.0`) on that port and a 262K context, matching the older launchers.
-Use `-BindAddress 127.0.0.1` for local-only access. `STRATA_API_KEY` is optional.
-Stop the current backend before switching.
-The pinned Strata engine has one active request slot; additional requests queue.
-The launcher enables a 16 GiB host RAM conversation cache with eight parked
-slots so sequential agent histories survive switches. `-ConversationCacheMiB 0`
-disables it; layer-split experiments require that override. The cache runbook
-includes the two-agent tool tests and Asuna connection/configuration findings.
-`benchmark-qwen38-strata.py` measures exact 4K/128K inputs at that context,
-records actual output lengths, and can reproduce overlapping request arrival
-with `--concurrency`. It observes VRAM without cancelling a request at a threshold.
-
-The uncensored FreeToken launchers, WSL wrapper, staging, verification and
-benchmark helpers were removed on 2026-10-10 when Strata replaced FreeToken.
+The llama.cpp launchers (Qwen3.8-27B with DFlash2, Gemma 4 31B and the Qwen3.8-27B fine-tunes) and their staging,
+download, preflight and profiling scripts were retired on 2026-12-14; see
+[history](../docs/history.md#2026-12-14--llamacpp-retired-workspace-cleanup). They remain in Git history.

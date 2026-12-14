@@ -4,7 +4,7 @@ Historical initial research, 2026-09-09. The user subsequently accepted any spec
 
 **Conclusion:** I did not find a verified configuration satisfying all requirements together: one RTX 5090, GPU model computation with routed weights kept in RAM, Q3/Q4 weights, DFlash2, at least 250,000 context tokens, and Q8/Q8-or-better KV. There are concrete RAM and software blockers, rather than just a missing launch command.
 
-The target assessed is `deepseek-ai/DeepSeek-V4-Flash-0731`, the V4 checkpoint explicitly listed by [FreeToken](https://github.com/FlashML-org/FreeToken/blob/3d919e9bd94fc5454bdb50e09659648443e30f5e/docs/models.md). This assumes Flash, not V4-Pro. The local [host inventory](host-inventory.md) records a 32 GB RTX 5090, Ryzen 9950X3D, and 127.6 GiB system RAM. The RTX 4090 is excluded by the user's instruction. Hardware figures are the recorded baseline, not fresh measurements.
+The target assessed is `deepseek-ai/DeepSeek-V4-Flash-0731`, the V4 checkpoint explicitly listed by [FreeToken](https://github.com/FlashML-org/FreeToken/blob/3d919e9bd94fc5454bdb50e09659648443e30f5e/docs/models.md). This assumes Flash, not V4-Pro. The local [host inventory](../host-inventory.md) records a 32 GB RTX 5090, Ryzen 9950X3D, and 127.6 GiB system RAM. The RTX 4090 is excluded by the user's instruction. Hardware figures are the recorded baseline, not fresh measurements.
 
 | Requirement | Finding |
 |---|---|
