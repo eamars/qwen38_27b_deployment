@@ -37,7 +37,7 @@ Server options the launcher sets, each for a reason:
 |---|---|
 | `"reasoning_close_retry": true` | A reply that ends inside its thinking with no answer and no tool call is closed once and continued, so an agent turn gets an answer instead of empty content (upstream #1053). |
 | `"undeclared_tool_calls": "call"` | In a request that declares tools, a well-formed call to an undeclared tool reaches the client as a call (0.2.0's behaviour) instead of text that ends the agent's turn. A request that declares no tools gets such a call back as text, on purpose (owner, 2026-11-12); Asuna owns the race that sent tool-less requests. |
-| `"drafting": "mtp"` | Keeps the launcher's drafter arguments as written. The fork's drafting policy misreads this model's GGUF header ([Niko1221/Strata#6695](https://github.com/Niko1221/Strata/issues/6695)); without the key its Auto could rewrite them if that is ever fixed. |
+| `"drafting": "mtp"` | Keeps the launcher's drafter arguments as written. The fork's drafting policy misreads this model's GGUF header ([Niko1221/Strata#6695](https://github.com/Niko1221/Strata/issues/6695), fixed upstream in 0.2.21, still in the fork's 0.2.15-nvfp4.9); without the key its Auto could rewrite them if that is ever fixed. |
 | `"update_check": false` | The daily notice names `update.cmd`, which unzips over `serve\` and drops the local patches. Upgrades go through `setup-strata-runtime.ps1`. |
 | `"anthropic_thinking": "on_request"` | The Anthropic API thinks only when a request asks for it. |
 
@@ -259,6 +259,3 @@ Each with the evidence that decided it; the archived runbook has the measurement
     6 unqueued, 1.2%); no request waited on anything else. But all 1,704 "K/V grown" lines since the 11-23 12:13
     start report moved experts: 1 to 127 per step, at most 0.38 GiB, against 529 and 1.57 GiB before
     ([stall-check.json](../benchmarks/qwen38_flash_next/2026-11-25/stall-check.json)).
-- **[Niko1221/Strata#6695](https://github.com/Niko1221/Strata/issues/6695)**, the GGUF header reader (posted
-  2026-11-23). Nothing here depends on it (`"drafting": "mtp"`). Exit: closed upstream, or no longer relevant when
-  the drafter is next chosen.
